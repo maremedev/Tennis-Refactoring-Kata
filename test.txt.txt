@@ -1,0 +1,55 @@
+2.1 Ecrire les premiers tests unitaires : 
+  Mettre en place un premier test pour vérifier le scénario "Love-All" 
+@Test
+void testLoveAll() {
+    // Arrange
+    TennisGame1 game = new TennisGame1("player1", "player2");
+
+    // Act
+    String score = game.getScore();
+
+    // Assert
+    assertEquals("Love-All", score);
+}
+Mettre en place un deuxième test pour vérifier le scénario "Fifteen-Love" 
+@Test
+void testFifteenLove() {
+    // Arrange
+    TennisGame1 game = new TennisGame1("player1", "player2");
+
+    // Act
+    game.wonPoint("player1");
+    String score = game.getScore();
+
+    // Assert
+    assertEquals("Fifteen-Love", score);
+}
+ Mettre en place un troisième test pour vérifier le scénario "Fifteen-All" 
+@Test
+void testFifteenAll() {
+    // Arrange
+    TennisGame1 game = new TennisGame1("player1", "player2");
+
+    // Act
+    game.wonPoint("player1");
+    game.wonPoint("player2");
+    String score = game.getScore();
+
+    // Assert
+    assertEquals("Fifteen-All", score);
+}
+Mettre en place un quatrième test pour vérifier le scénario "Thirty-Fifteen" 
+@Test
+void testThirtyFifteen() {
+    // Arrange
+    TennisGame1 game = new TennisGame1("player1", "player2");
+
+    // Act
+    game.wonPoint("player1");
+    game.wonPoint("player1");
+    game.wonPoint("player2");
+    String score = game.getScore();
+
+    // Assert
+    assertEquals("Thirty-Fifteen", score);
+}
